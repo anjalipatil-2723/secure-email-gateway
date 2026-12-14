@@ -1,0 +1,14 @@
+From: Demo Sender <sender@example.com>
+To: Recipient <recipient@example.net>
+Subject: Secure Email Gateway Demonstration
+Date: Mon, 14 Dec 2026 10:00:00 +0530
+Message-ID: <demo-001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello,
+
+This is a demonstration email for the Secure Email Authentication Gateway project.
+
+Regards,
+Demo Sender
