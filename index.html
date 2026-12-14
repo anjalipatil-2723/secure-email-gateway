@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Email Authentication Gateway</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✉</span> MailShield</a>
+    <span class="top-label"><span class="dot"></span> EMAIL SECURITY GATEWAY</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">CYBERSECURITY PROJECT</div>
+      <h1>Secure Email <span>Authentication</span></h1>
+      <p>Analyze email authentication using SPF, DKIM and DMARC to help detect spoofing and suspicious messages.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Analyze an email</h2>
+          <p>Paste a complete raw email or choose an .eml file.</p>
+        </div>
+        <span class="secure-pill">⌑ Secure analysis</span>
+      </div>
+
+      <label for="emailInput">RAW EMAIL CONTENT</label>
+      <textarea id="emailInput" spellcheck="false" placeholder="From: sender@example.com&#10;To: recipient@example.net&#10;Subject: Test email&#10;MIME-Version: 1.0&#10;&#10;Hello, this is a test email."></textarea>
+      <div class="file-row">
+        <label class="file-button" for="emailFile">＋ Choose .eml file</label>
+        <input id="emailFile" type="file" accept=".eml,message/rfc822,text/plain" />
+        <span id="fileName">No file selected</span>
+      </div>
+
+      <div class="fields">
+        <div>
+          <label for="ipInput">SENDER IP ADDRESS <span>(required for SPF)</span></label>
+          <input id="ipInput" type="text" placeholder="e.g. 203.0.113.10" />
+        </div>
+        <div>
+          <label for="senderInput">ENVELOPE SENDER <span>(required for SPF)</span></label>
+          <input id="senderInput" type="email" placeholder="bounce@example.com" />
+        </div>
+        <div class="full">
+          <label for="heloInput">HELO / EHLO HOSTNAME <span>(optional)</span></label>
+          <input id="heloInput" type="text" placeholder="mail.example.com" />
+        </div>
+      </div>
+
+      <button id="analyzeButton" class="primary-button">Analyze email <span>→</span></button>
+      <p class="privacy-note">For learning and testing only. Do not paste confidential emails or personal information.</p>
+      <div id="errorBox" class="error-box hidden" role="alert"></div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="results-title">
+        <div><div class="eyebrow">ANALYSIS REPORT</div><h2>Authentication results</h2></div>
+        <span id="overallBadge" class="status-badge">ANALYZED</span>
+      </div>
+      <div class="result-grid">
+        <article class="result-card"><div class="result-top"><span class="protocol-icon">S</span><span id="spfStatus" class="status-badge">—</span></div><h3>SPF</h3><p>Sender Policy Framework</p><pre id="spfDetails"></pre></article>
+        <article class="result-card"><div class="result-top"><span class="protocol-icon">D</span><span id="dkimStatus" class="status-badge">—</span></div><h3>DKIM</h3><p>DomainKeys Identified Mail</p><pre id="dkimDetails"></pre></article>
+        <article class="result-card"><div class="result-top"><span class="protocol-icon">M</span><span id="dmarcStatus" class="status-badge">—</span></div><h3>DMARC</h3><p>Domain-based Message Authentication</p><pre id="dmarcDetails"></pre></article>
+      </div>
+      <div id="analysisNote" class="note-box"></div>
+      <details class="raw-results"><summary>View complete authentication response</summary><pre id="rawDetails"></pre></details>
+    </section>
+
+    <section class="info-grid">
+      <article><span class="info-number">01</span><h3>SPF</h3><p>Checks whether the sending IP address is authorized by the sender domain's SPF DNS record.</p></article>
+      <article><span class="info-number">02</span><h3>DKIM</h3><p>Checks the cryptographic email signature against the public key published in DNS.</p></article>
+      <article><span class="info-number">03</span><h3>DMARC</h3><p>Checks domain alignment and the policy published by the domain owner.</p></article>
+    </section>
+    <footer>MailShield · Secure Email Authentication Gateway · Educational project</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
