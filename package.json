@@ -1,0 +1,21 @@
+{
+  "name": "secure-email-gateway-backend",
+  "version": "1.0.0",
+  "description": "SPF, DKIM and DMARC email authentication gateway",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "generate-keys": "node ../scripts/generate-keys.js",
+    "sign-sample": "node ../scripts/sign-email.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mailauth": "^8.2.1",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
